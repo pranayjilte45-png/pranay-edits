@@ -59,13 +59,11 @@ export default function HeroCinemaVisual() {
         <div className="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#141414]/90 p-2 shadow-[0_30px_90px_rgba(0,0,0,0.9)] ring-1 ring-[#FF6B35]/15 backdrop-blur-xl transition-all duration-500 hover:border-[#FF6B35]/45 hover:shadow-[0_30px_90px_rgba(255,107,53,0.16)]">
           {/* Top Bezel Studio Strip */}
           <div className="flex items-center justify-between px-2.5 pb-2 pt-1">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <span className="h-2 w-2 rounded-full bg-[#FF6B35] shadow-[0_0_8px_#FF6B35]" />
               <span className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-white/90">
                 FRAME 001
               </span>
-            </div>
-            <div className="flex items-center gap-2">
               <span className="rounded-full border border-[#FF6B35]/35 bg-[#FF6B35]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-widest text-[#FF6B35]">
                 4K CINEMATIC
               </span>
@@ -169,7 +167,7 @@ export default function HeroCinemaVisual() {
       {/* Floating Thumbnail 1 (Top-Right): Film Strip + Color Graded Night Street */}
       <motion.div
         style={{ x: topCardX, y: topCardY }}
-        className="animate-hero-float-alt pointer-events-auto relative z-20 mt-4 ml-auto w-56 sm:absolute sm:-right-3 sm:-top-3 sm:mt-0 sm:w-52 lg:-right-4 lg:-top-5"
+        className="animate-hero-float-alt pointer-events-auto relative z-20 mt-4 ml-auto w-56 sm:absolute sm:-right-3 sm:-top-8 sm:mt-0 sm:w-44 lg:-right-5 lg:-top-10 lg:w-48"
       >
         <a
           href="#portfolio"
@@ -211,7 +209,7 @@ export default function HeroCinemaVisual() {
       {/* Floating Thumbnail 2 (Bottom-Left): Creative Filmmaker Spotlight */}
       <motion.div
         style={{ x: bottomCardX, y: bottomCardY }}
-        className="animate-hero-float pointer-events-auto relative z-20 mt-3 w-52 sm:absolute sm:-bottom-4 sm:-left-4 sm:mt-0 sm:w-48 lg:-left-6"
+        className="animate-hero-float pointer-events-auto relative z-20 mt-3 w-52 sm:absolute sm:-bottom-8 sm:-left-4 sm:mt-0 sm:w-44 lg:-left-6 lg:w-48"
       >
         <a
           href="#portfolio"
