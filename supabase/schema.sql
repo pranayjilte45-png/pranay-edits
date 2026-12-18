@@ -208,8 +208,20 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- ----------------------------------------------------------------------------
--- 4. ROW LEVEL SECURITY (RLS)
+-- 4. TABLE PRIVILEGES & ROW LEVEL SECURITY (RLS)
 -- ----------------------------------------------------------------------------
+
+grant usage on schema public to anon, authenticated;
+
+grant select, update on public.profiles to authenticated;
+grant select on public.projects to anon, authenticated;
+grant insert, update, delete on public.projects to authenticated;
+grant select on public.services to anon, authenticated;
+grant insert, update, delete on public.services to authenticated;
+grant select on public.testimonials to anon, authenticated;
+grant insert, update, delete on public.testimonials to authenticated;
+grant insert on public.inquiries to anon, authenticated;
+grant select, update, delete on public.inquiries to authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.projects enable row level security;
