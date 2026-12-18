@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDownRight, Play } from 'lucide-react';
 import { parseVideoUrl } from '../../utils/video';
+import HeroCinemaVisual from './HeroCinemaVisual';
 
 export default function HeroSection({ profile }) {
   const bgParsed = parseVideoUrl(profile?.hero_bg_video_url || '');
@@ -39,7 +40,8 @@ export default function HeroSection({ profile }) {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8 xl:gap-12">
+          <div className="max-w-4xl lg:col-span-7">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -129,6 +131,11 @@ export default function HeroSection({ profile }) {
               <p className="mt-1 text-xs uppercase tracking-wider text-[#A1A1AA]">Color Pipeline</p>
             </div>
           </motion.div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <HeroCinemaVisual />
+          </div>
         </div>
       </div>
     </section>

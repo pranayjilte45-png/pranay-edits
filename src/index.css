@@ -53,3 +53,56 @@
 .cinema-card:hover {
   border-color: rgba(255, 107, 53, 0.45);
 }
+
+/* Lightweight GPU-composited Hero Animations */
+@keyframes heroFloatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes heroFloatAlt {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes heroAmbientPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+.animate-hero-float {
+  animation: heroFloatSlow 7s ease-in-out infinite;
+}
+
+.animate-hero-float-alt {
+  animation: heroFloatAlt 8.5s ease-in-out infinite;
+}
+
+.animate-hero-glow {
+  animation: heroAmbientPulse 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-float,
+  .animate-hero-float-alt,
+  .animate-hero-glow {
+    animation: none;
+  }
+}

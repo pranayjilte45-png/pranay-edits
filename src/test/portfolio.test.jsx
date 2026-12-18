@@ -13,7 +13,7 @@ class MockIntersectionObserver {
 window.IntersectionObserver = MockIntersectionObserver;
 
 describe('Public Portfolio UI', () => {
-  it('renders PRANAY EDITS branding and tagline in HeroSection', () => {
+  it('renders PRANAY EDITS branding, tagline, and right-side cinematic visual in HeroSection', () => {
     render(
       <MemoryRouter>
         <HeroSection profile={null} />
@@ -25,6 +25,11 @@ describe('Public Portfolio UI', () => {
     expect(screen.getByText(/Creative Video Editor/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /View My Work/i })).toHaveAttribute('href', '#portfolio');
     expect(screen.getByRole('link', { name: /Hire Me/i })).toHaveAttribute('href', '#contact');
+    expect(screen.getByText('FRAME 001')).toBeInTheDocument();
+    expect(screen.getAllByText('4K CINEMATIC').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('COLOR GRADED').length).toBeGreaterThan(0);
+    expect(screen.getByAltText(/Cinematic mountain sunset travel film frame/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Play featured showreel/i })).toHaveAttribute('href', '#showreel');
   });
 
   it('filters projects by category in PortfolioSection', () => {
