@@ -203,6 +203,58 @@ export async function deleteInquiry(id) {
 }
 
 /**
+ * Pune Leads Outreach CRM (Admin only)
+ */
+export async function fetchPuneLeads() {
+  assertSupabase();
+  const { data, error } = await supabase
+    .from('pune_leads')
+    .select('*')
+    .order('created_at', { ascending: true });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function bulkImportPuneLeads(leads) {
+  assertSupabase();
+  const { data, error } = await supabase
+    .from('pune_leads')
+    .insert(leads)
+    .select();
+  if (error) throw error;
+  return data || [];
+}
+
+export async function createPuneLead(payload) {
+  assertSupabase();
+  const { data, error } = await supabase
+    .from('pune_leads')
+    .insert([payload])
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function updatePuneLead(id, updates) {
+  assertSupabase();
+  const { data, error } = await supabase
+    .from('pune_leads')
+    .update(updates)
+    .eq('id', id)
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function deletePuneLead(id) {
+  assertSupabase();
+  const { error } = await supabase.from('pune_leads').delete().eq('id', id);
+  if (error) throw error;
+}
+
+/**
  * Profile settings update (Admin only; never sends role field)
  */
 export async function updateAdminProfile(userId, updates) {

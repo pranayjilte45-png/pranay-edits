@@ -18,6 +18,7 @@ export default [
         clearTimeout: 'readonly',
         URL: 'readonly',
         File: 'readonly',
+        navigator: 'readonly',
       },
     },
     plugins: {

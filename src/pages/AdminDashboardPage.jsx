@@ -7,6 +7,7 @@ import {
   LogOut,
   Mail,
   MessageSquareQuote,
+  PhoneCall,
   Settings,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
@@ -15,12 +16,14 @@ import DashboardOverview from '../components/admin/DashboardOverview';
 import InquiriesManager from '../components/admin/InquiriesManager';
 import ProfileSettingsManager from '../components/admin/ProfileSettingsManager';
 import ProjectsManager from '../components/admin/ProjectsManager';
+import PuneLeadsManager from '../components/admin/PuneLeadsManager';
 import ServicesManager from '../components/admin/ServicesManager';
 import TestimonialsManager from '../components/admin/TestimonialsManager';
 import { useAuth } from '../context/AuthContext';
 import {
   fetchInquiries,
   fetchProjects,
+  fetchPuneLeads,
   fetchServices,
   fetchTestimonials,
 } from '../services/portfolioApi';
@@ -29,6 +32,7 @@ const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'projects', label: 'Projects', icon: Film },
   { id: 'inquiries', label: 'Inquiries', icon: Mail },
+  { id: 'pune-leads', label: 'Pune Calling List', icon: PhoneCall },
   { id: 'services', label: 'Services', icon: Layers },
   { id: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote },
   { id: 'profile', label: 'Profile Settings', icon: Settings },
@@ -42,22 +46,25 @@ export default function AdminDashboardPage() {
 
   const [projects, setProjects] = useState([]);
   const [inquiries, setInquiries] = useState([]);
+  const [puneLeads, setPuneLeads] = useState([]);
   const [services, setServices] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
 
   const loadAdminData = useCallback(async () => {
     setError('');
     try {
-      const [proj, inq, srv, test] = await Promise.all([
+      const [proj, inq, srv, test, leadsRes] = await Promise.all([
         fetchProjects({ includeUnpublished: true }),
         fetchInquiries(),
         fetchServices(),
         fetchTestimonials(),
+        fetchPuneLeads().catch(() => []),
       ]);
       setProjects(proj);
       setInquiries(inq);
       setServices(srv);
       setTestimonials(test);
+      setPuneLeads(leadsRes);
     } catch (err) {
       setError(err?.message || 'Failed to load admin data from Supabase.');
     } finally {
@@ -169,6 +176,9 @@ export default function AdminDashboardPage() {
               )}
               {activeTab === 'inquiries' && (
                 <InquiriesManager inquiries={inquiries} onRefresh={loadAdminData} />
+              )}
+              {activeTab === 'pune-leads' && (
+                <PuneLeadsManager leads={puneLeads} onRefresh={loadAdminData} />
               )}
               {activeTab === 'services' && (
                 <ServicesManager services={services} onRefresh={loadAdminData} />
